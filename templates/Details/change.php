@@ -148,7 +148,7 @@ $name = [['company'], ['title', 'first_name', 'last_name', 'suffix']];
                 'default' => '',
                 'required' => false,
             ]) ?>
-            <?= $uses('emails.new', true, true, false) ?>
+            <?= $uses('emails.new', true, true, true) ?>
         </details>
     </fieldset>
 
@@ -173,7 +173,7 @@ $name = [['company'], ['title', 'first_name', 'last_name', 'suffix']];
                 'default' => '',
                 'required' => false,
             ]) ?>
-            <?= $uses('phones.new', true, true, false) ?>
+            <?= $uses('phones.new', true, true, true) ?>
         </details>
     </fieldset>
 <?php endif; ?>

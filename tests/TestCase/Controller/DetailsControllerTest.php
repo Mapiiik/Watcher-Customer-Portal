@@ -95,6 +95,19 @@ class DetailsControllerTest extends PortalTestCase
         $this->assertResponseContains('name="note"');
     }
 
+    public function testANewContactIsForEveryUseAsInTheCrm(): void
+    {
+        $this->signedIn();
+        $this->get('/details/change?part=contacts');
+
+        $this->assertResponseOk();
+        foreach (['emails', 'phones'] as $contacts) {
+            foreach (['billing', 'outages', 'commercial'] as $use) {
+                $this->assertResponseContains('id="' . $contacts . '-new-' . $use . '" checked="checked"');
+            }
+        }
+    }
+
     public function testBillingAndInstallationEachHoldTheirOwnAddresses(): void
     {
         $this->signedIn();
